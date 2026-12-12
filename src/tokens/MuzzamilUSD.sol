@@ -5,8 +5,8 @@ import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 
-contract UsaidUSD is ERC20, Ownable, Pausable {
-    constructor(uint256 initialSupply) ERC20("UsaidUSD", "USUSD") Ownable(msg.sender) {
+contract MuzzamilUSD is ERC20, Ownable, Pausable {
+    constructor(uint256 initialSupply) ERC20("MuzzamilUSD", "MUSD") Ownable(msg.sender) {
         _mint(msg.sender, initialSupply);
     }
 

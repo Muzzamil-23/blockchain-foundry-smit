@@ -2,13 +2,13 @@
 pragma solidity ^0.8.20;
 
 import {Script} from "forge-std/Script.sol";
-import {UsaidToken} from "../../src/tokens/UsaidToken.sol";
+import {MuzzamilNFT} from "../../src/tokens/MuzzamilNFT.sol";
 
-contract DeployUsaidToken is Script {
+contract DeployMuzzamilNFT is Script {
     function run() external {
-        uint256 initialSupply = vm.envUint("INITIAL_SUPPLY");
+        string memory baseURI = vm.envString("NFT_BASE_URI");
         vm.startBroadcast();
-        new UsaidToken(initialSupply);
+        new MuzzamilNFT(baseURI);
         vm.stopBroadcast();
     }
 }

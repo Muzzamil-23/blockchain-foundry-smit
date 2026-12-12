@@ -3,17 +3,22 @@ pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
-import {UsaidUSD} from "../../src/tokens/UsaidUSD.sol";
+import {MuzzamilUSD} from "../../src/tokens/MuzzamilUSD.sol";
 
-contract UsaidUSDTest is Test {
-    UsaidUSD private token;
+contract MuzzamilUSDTest is Test {
+    MuzzamilUSD private token;
     address private owner;
     address private user;
 
     function setUp() external {
         owner = address(this);
         user = address(0x123);
-        token = new UsaidUSD(100 ether);
+        token = new MuzzamilUSD(100 ether);
+    }
+
+    function testTokenMetadata() external view {
+        assertEq(token.name(), "MuzzamilUSD");
+        assertEq(token.symbol(), "MUSD");
     }
 
     function testMintBurnAndPause() external {

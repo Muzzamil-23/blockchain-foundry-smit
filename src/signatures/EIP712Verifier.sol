@@ -8,7 +8,7 @@ contract EIP712Verifier is EIP712 {
     bytes32 public constant TRANSFER_TYPEHASH =
         keccak256("Transfer(bytes32 transactionId,address recipient,uint256 amount)");
 
-    constructor() EIP712("UsaidTypedData", "1") {}
+    constructor() EIP712("MuzzamilTypedData", "1") {}
 
     function domainSeparator() external view returns (bytes32) {
         return _domainSeparatorV4();

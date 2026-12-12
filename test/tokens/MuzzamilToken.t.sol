@@ -2,17 +2,22 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {UsaidToken} from "../../src/tokens/UsaidToken.sol";
+import {MuzzamilToken} from "../../src/tokens/MuzzamilToken.sol";
 
-contract UsaidTokenTest is Test {
-    UsaidToken private token;
+contract MuzzamilTokenTest is Test {
+    MuzzamilToken private token;
     address private owner;
     address private user;
 
     function setUp() external {
         owner = address(this);
         user = address(0x123);
-        token = new UsaidToken(1_000 ether);
+        token = new MuzzamilToken(1_000 ether);
+    }
+
+    function testTokenMetadata() external view {
+        assertEq(token.name(), "MuzzamilToken");
+        assertEq(token.symbol(), "MUZZ");
     }
 
     function testInitialSupply() external view {

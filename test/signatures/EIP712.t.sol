@@ -28,4 +28,20 @@ contract EIP712Test is Test {
     function testDomainSeparatorIsNotZero() external view {
         assertTrue(verifier.domainSeparator() != bytes32(0));
     }
+
+    function testDomainSeparatorUsesMuzzamilDomain() external view {
+        bytes32 domainTypeHash =
+            keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
+        bytes32 expectedDomainSeparator = keccak256(
+            abi.encode(
+                domainTypeHash,
+                keccak256(bytes("MuzzamilTypedData")),
+                keccak256(bytes("1")),
+                block.chainid,
+                address(verifier)
+            )
+        );
+
+        assertEq(verifier.domainSeparator(), expectedDomainSeparator);
+    }
 }

@@ -67,8 +67,8 @@ source .env
 set +a
 
 forge script script/basics/DeployHelloWorld.s.sol:DeployHelloWorld --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
-forge script script/tokens/DeployUsaidToken.s.sol:DeployUsaidToken --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
-forge script script/tokens/DeployUsaidNFT.s.sol:DeployUsaidNFT --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
+forge script script/tokens/DeployMuzzamilToken.s.sol:DeployMuzzamilToken --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
+forge script script/tokens/DeployMuzzamilNFT.s.sol:DeployMuzzamilNFT --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/basics/DeployFundMe.s.sol:DeployFundMe --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/evm/DeployBank.s.sol:DeployBank --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/basics/DeployCounter.s.sol:DeployCounter --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
@@ -76,10 +76,10 @@ forge script script/evm/DeployStorageProxy.s.sol:DeployStorageProxy --rpc-url "$
 forge script script/signatures/DeployEIP191.s.sol:DeployEIP191 --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/signatures/DeployEIP712.s.sol:DeployEIP712 --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/tokens/DeployEIP3009.s.sol:DeployEIP3009 --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
-forge script script/tokens/DeployUsaidUSD.s.sol:DeployUsaidUSD --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
+forge script script/tokens/DeployMuzzamilUSD.s.sol:DeployMuzzamilUSD --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/tokens/DeployWETH.s.sol:DeployWETH --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/tokens/DeployBox.s.sol:DeployBox --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
-forge script script/tokens/DeployUsaidUSDV1.s.sol:DeployUsaidUSDV1 --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
+forge script script/tokens/DeployMuzzamilUSDV1.s.sol:DeployMuzzamilUSDV1 --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/wallet/DeployMultiSigWallet.s.sol:DeployMultiSigWallet --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/crosschain/DeployCustomCCIP.s.sol:DeployCustomCCIP --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
 forge script script/crosschain/DeployChainlinkCCIP.s.sol:DeployChainlinkCCIP --rpc-url "$RPC_URL" --private-key "$PRIVATE_KEY" --broadcast
@@ -91,9 +91,9 @@ For local deployment, use `anvil` in another terminal and set
 ## Assignment notes
 
 1. **Foundry setup:** `HelloWorld` stores and updates a string.
-2. **UsaidToken:** ERC-20 with initial supply, owner-only minting, and public
+2. **MuzzamilToken:** ERC-20 with initial supply, owner-only minting, and public
    burning. `onlyOwner` prevents unauthorized minting.
-3. **UsaidNFT:** ERC-721 minting uses unique token IDs. `tokenURI` combines
+3. **MuzzamilNFT:** ERC-721 minting uses unique token IDs. `tokenURI` combines
    the base URI and token ID.
 4. **FundMe:** `deposit()` tracks each address. `withdraw()` is owner-only and
    protected by `ReentrancyGuard`.
@@ -111,7 +111,7 @@ For local deployment, use `anvil` in another terminal and set
 10. **EIP-3009:** Authorization signatures include `validAfter`,
     `validBefore`, and a nonce. A nonce becomes used before the token transfer,
     preventing replay.
-11. **UsaidUSD:** Educational ERC-20 with owner minting, public burning, and
+11. **MuzzamilUSD:** Educational ERC-20 with owner minting, public burning, and
     pause/unpause. It does not claim real USD backing.
 12. **WETH:** `deposit()` mints 1 WETH per 1 ETH. `withdraw()` burns WETH
     before sending ETH. The external call is protected by `ReentrancyGuard`.

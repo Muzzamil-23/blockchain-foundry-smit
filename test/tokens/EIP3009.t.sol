@@ -18,6 +18,23 @@ contract EIP3009Test is Test {
         token.mint(payer, 100 ether);
     }
 
+    function testTokenMetadata() external view {
+        assertEq(token.name(), "Muzzamil3009");
+        assertEq(token.symbol(), "MU3009");
+    }
+
+    function testDomainSeparatorUsesMuzzamilDomain() external view {
+        bytes32 domainTypeHash =
+            keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
+        bytes32 expectedDomainSeparator = keccak256(
+            abi.encode(
+                domainTypeHash, keccak256(bytes("Muzzamil3009")), keccak256(bytes("1")), block.chainid, address(token)
+            )
+        );
+
+        assertEq(token.domainSeparator(), expectedDomainSeparator);
+    }
+
     function testTransferWithAuthorization() external {
         bytes32 nonce = keccak256("nonce");
         uint256 validBefore = block.timestamp + 100;

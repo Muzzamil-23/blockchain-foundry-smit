@@ -21,7 +21,7 @@ contract EIP3009Token is ERC20, Ownable, EIP712 {
 
     mapping(address => mapping(bytes32 => bool)) public authorizationState;
 
-    constructor() ERC20("Usaid3009", "US3009") Ownable(msg.sender) EIP712("Usaid3009", "1") {}
+    constructor() ERC20("Muzzamil3009", "MU3009") Ownable(msg.sender) EIP712("Muzzamil3009", "1") {}
 
     function domainSeparator() external view returns (bytes32) {
         return _domainSeparatorV4();
